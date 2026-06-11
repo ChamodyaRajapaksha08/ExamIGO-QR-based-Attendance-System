@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExamIGO - Profile</title>
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <span class="exam">Exami</span><span class="go">Go</span>
+        </div>
+        
+        <nav class="nav-menu">
+            <a href="home.html" class="nav-link">Home</a>
+            <a href="#" class="nav-link">Dashboard</a>
+            <a href="#" class="nav-link">Calender</a>
+            <a href="#" class="nav-link">My Module</a>
+        </nav>
+        
+        <div class="user-profile">
+            <div class="profile-circle" onclick="toggleProfileMenu()"></div>
+            <div class="profile-menu" id="profileMenu">
+                <a href="profile.html">Profile</a>
+                <a href="#">Settings</a>
+                <a href="index.html">Logout</a>
+            </div>
+        </div>
+    </header>
+    
+    <main class="main-content">
+        <h1 class="page-title">My Profile</h1>
+        
+        <div class="profile-container">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <div class="avatar-circle" id="avatarInitials">JD</div>
+                    <button class="upload-btn">Change Photo</button>
+                </div>
+                <div class="profile-basic-info">
+                    <h2 id="profileName">John Doe</h2>
+                    <p class="user-role">Student</p>
+                    <p class="user-id" id="userId">ID: STU001</p>
+                </div>
+            </div>
+            
+            <div class="profile-details">
+                <div class="detail-section">
+                    <h3>Personal Information</h3>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <label>Full Name</label>
+                            <p id="fullName">John Doe</p>
+                        </div>
+                        <div class="detail-item">
+                            <label>Email</label>
+                            <p id="email">student@examigo.com</p>
+                        </div>
+                        <div class="detail-item">
+                            <label>Username</label>
+                            <p id="username">student001</p>
+                        </div>
+                        <div class="detail-item">
+                            <label>Phone Number</label>
+                            <p id="phone">+1 234 567 8900</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn-primary">Edit Profile</button>
+                    <button class="btn-secondary">Change Password</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script>
+        // Load user data from localStorage when page loads
+        window.addEventListener('DOMContentLoaded', function() {
+            const userDataString = localStorage.getItem('examigo_user');
+            
+            if (userDataString) {
+                const userData = JSON.parse(userDataString);
+                
+                // Update profile header
+                document.getElementById('profileName').textContent = userData.fullname;
+                document.getElementById('userId').textContent = 'ID: ' + userData.userId;
+                
+                // Update avatar initials
+                const initials = userData.fullname
+                    .split(' ')
+                    .map(name => name[0])
+                    .join('')
+                    .toUpperCase();
+                document.getElementById('avatarInitials').textContent = initials;
+                
+                // Update personal information
+                document.getElementById('fullName').textContent = userData.fullname;
+                document.getElementById('email').textContent = userData.email;
+                document.getElementById('username').textContent = userData.username;
+                document.getElementById('phone').textContent = userData.phone || '+1 234 567 8900';
+            }
+        });
+        
+        function toggleProfileMenu() {
+            const menu = document.getElementById('profileMenu');
+            menu.classList.toggle('show');
+        }
+        
+        window.onclick = function(event) {
+            if (!event.target.matches('.profile-circle')) {
+                const menu = document.getElementById('profileMenu');
+                if (menu.classList.contains('show')) {
+                    menu.classList.remove('show');
+                }
+            }
+        }
+    </script>
+</body>
+</html>

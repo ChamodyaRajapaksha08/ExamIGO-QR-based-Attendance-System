@@ -1,0 +1,218 @@
+/* General Reset and Body */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0a1929 0%, #1a3a52 50%, #0d47a1 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&q=80');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+body::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 150%;
+    height: 150%;
+    background: radial-gradient(circle, rgba(66, 165, 245, 0.2) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* Main Container */
+.container {
+    text-align: center;
+    z-index: 1;
+    max-width: 500px;
+    width: 100%;
+    padding: 20px;
+}
+
+/* Logo Styling */
+.logo {
+    font-size: 3.5em;
+    font-weight: bold;
+    margin-bottom: 60px;
+    letter-spacing: -2px;
+}
+
+.exam {
+    color: #ffffff;
+    background: linear-gradient(135deg, #c41e3a 0%, #8b1128 100%);
+    padding: 5px 15px;
+    border-radius: 8px 0 0 8px;
+    box-shadow: 0 4px 15px rgba(196, 30, 58, 0.4);
+}
+
+.go {
+    color: #ffffff;
+    background: linear-gradient(135deg, #d4506d 0%, #a8354f 100%);
+    padding: 5px 15px;
+    border-radius: 0 8px 8px 0;
+    box-shadow: 0 4px 15px rgba(212, 80, 109, 0.4);
+}
+
+/* QR Code Section */
+.qr-section {
+    position: relative;
+    margin: 80px auto 100px;
+    height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* QR Code Glow Effect */
+.qr-glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(66, 165, 245, 0.6) 0%, rgba(100, 181, 246, 0.3) 40%, transparent 70%);
+    filter: blur(40px);
+    animation: pulse 3s ease-in-out infinite;
+}
+
+/* QR Code */
+.qr-code {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    background: linear-gradient(135deg, #42a5f5 0%, #64b5f6 100%);
+    border-radius: 12px;
+    box-shadow: 0 0 60px rgba(66, 165, 245, 0.8),
+                0 0 100px rgba(100, 181, 246, 0.5),
+                inset 0 0 40px rgba(255, 255, 255, 0.1);
+    animation: float 4s ease-in-out infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.qr-code::before {
+    content: '';
+    position: absolute;
+    inset: 15px;
+    background: 
+        linear-gradient(0deg, rgba(255,255,255,0.9) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(255,255,255,0.9) 2px, transparent 2px);
+    background-size: 20px 20px;
+    border-radius: 6px;
+    opacity: 0.9;
+}
+
+.qr-code::after {
+    content: '';
+    position: absolute;
+    inset: 20px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+}
+
+/* Button Section */
+.button-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+/* Buttons */
+.btn {
+    width: 250px;
+    padding: 18px 40px;
+    font-size: 1.3em;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.login-btn {
+    background: linear-gradient(135deg, #f5f5f5 0%, #d8d8d8 100%);
+    color: #333;
+}
+
+.login-btn:hover {
+    background: linear-gradient(135deg, #ffffff 0%, #e8e8e8 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.register-btn {
+    background: linear-gradient(135deg, #e8e8e8 0%, #c0c0c0 100%);
+    color: #333;
+}
+
+.register-btn:hover {
+    background: linear-gradient(135deg, #f0f0f0 0%, #d0d0d0 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* Animations */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) perspective(800px) rotateX(5deg);
+    }
+    50% {
+        transform: translateY(-20px) perspective(800px) rotateX(5deg);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .logo {
+        font-size: 2.5em;
+    }
+    
+    .qr-code {
+        width: 180px;
+        height: 180px;
+    }
+    
+    .qr-glow {
+        width: 240px;
+        height: 240px;
+    }
+    
+    .btn {
+        width: 200px;
+        font-size: 1.1em;
+    }
+}

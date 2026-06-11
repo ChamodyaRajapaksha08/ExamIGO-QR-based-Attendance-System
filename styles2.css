@@ -1,0 +1,79 @@
+/* General Body and Full-Screen Background */
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    /* This line sets the provided image as the background */
+    background-image: url('Screenshot 2025-11-16 125028.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.splash-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Pushes content to top and bottom */
+    align-items: center;
+    padding: 20px 0; /* Add padding at top/bottom to prevent content from touching edges */
+}
+
+/* Logo Styling (Adjusted for the brighter background) */
+.logo {
+    font-size: 2.5em;
+    font-weight: bold;
+    margin-top: 10px; /* Slightly lower from the very top edge */
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.8); /* Shadow for better visibility */
+}
+
+.exam {
+    color: white;
+    background-color: #A00000; /* Dark Red background */
+    padding: 3px 5px;
+    border-radius: 3px;
+    line-height: 1; 
+}
+
+.go {
+    color: white;
+    /* You might remove the background color for 'Go' or use a darker tone 
+       based on the first image's styling, but here it's styled like the image */
+    background-color: transparent; 
+    padding: 3px 5px;
+    line-height: 1;
+}
+
+/* Button Container */
+.button-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Space between buttons */
+    margin-bottom: 50px; /* Lift buttons up from the very bottom edge */
+    width: 80%; /* Makes buttons fill most of the screen width for mobile look */
+    max-width: 300px; /* Max width for a neat look on larger screens */
+}
+
+/* Button Styling */
+.action-button {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 5px;
+    background-color: #C0C0C0; /* Light Gray color */
+    color: black;
+    font-size: 1.5em;
+    font-weight: normal;
+    text-transform: capitalize;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+    width: 100%; /* Ensures buttons fill the button-container width */
+}
+
+.action-button:hover {
+    background-color: #D0D0D0;
+}

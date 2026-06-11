@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExamIGO - Attendance Summary</title>
+    <link rel="stylesheet" href="attendance-summary.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <span class="exam">Exami</span><span class="go">Go</span>
+        </div>
+        
+        <nav class="nav-menu">
+            <a href="home.html" class="nav-link">Home</a>
+            <a href="#" class="nav-link">Dashboard</a>
+            <a href="#" class="nav-link">Calender</a>
+            <a href="#" class="nav-link">My Module</a>
+        </nav>
+        
+        <div class="user-profile">
+            <div class="profile-circle" onclick="toggleProfileMenu()"></div>
+            <div class="profile-menu" id="profileMenu">
+                <a href="#">Profile</a>
+                <a href="#">Settings</a>
+                <a href="index.html">Logout</a>
+            </div>
+        </div>
+    </header>
+    
+    <main class="main-content">
+        <h1 class="page-title">Monthly Attendance Summary</h1>
+        
+        <div class="summary-stats">
+            <div class="stat-card">
+                <h3>Total Classes</h3>
+                <p class="stat-number">28</p>
+            </div>
+            <div class="stat-card">
+                <h3>Attended</h3>
+                <p class="stat-number green">24</p>
+            </div>
+            <div class="stat-card">
+                <h3>Missed</h3>
+                <p class="stat-number red">4</p>
+            </div>
+            <div class="stat-card">
+                <h3>Attendance Rate</h3>
+                <p class="stat-number blue">85.7%</p>
+            </div>
+        </div>
+        
+        <h2 class="section-title">Attendance by Module</h2>
+        
+        <div class="module-attendance">
+            <div class="module-item">
+                <div class="module-info">
+                    <h3>Fundamentals of Software Engineering</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 85.7%"></div>
+                    </div>
+                    <p class="attendance-stats">24/28 classes attended</p>
+                </div>
+            </div>
+            
+            <div class="module-item">
+                <div class="module-info">
+                    <h3>Object Oriented Programming</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 92%"></div>
+                    </div>
+                    <p class="attendance-stats">23/25 classes attended</p>
+                </div>
+            </div>
+            
+            <div class="module-item">
+                <div class="module-info">
+                    <h3>Web Technologies</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 78%"></div>
+                    </div>
+                    <p class="attendance-stats">18/23 classes attended</p>
+                </div>
+            </div>
+            
+            <div class="module-item">
+                <div class="module-info">
+                    <h3>Digital Electronics</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 88%"></div>
+                    </div>
+                    <p class="attendance-stats">22/25 classes attended</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script>
+        function toggleProfileMenu() {
+            const menu = document.getElementById('profileMenu');
+            menu.classList.toggle('show');
+        }
+        
+        window.onclick = function(event) {
+            if (!event.target.matches('.profile-circle')) {
+                const menu = document.getElementById('profileMenu');
+                if (menu.classList.contains('show')) {
+                    menu.classList.remove('show');
+                }
+            }
+        }
+    </script>
+</body>
+</html>

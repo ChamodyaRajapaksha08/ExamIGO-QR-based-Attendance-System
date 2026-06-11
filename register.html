@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExamIGO - Sign Up</title>
+    <link rel="stylesheet" href="register.css">
+</head>
+<body>
+    <div class="register-container">
+        <div class="logo">
+            <span class="exam">Exami</span><span class="go">Go</span>
+        </div>
+        
+        <h1 class="register-title">Create Account</h1>
+        <p class="register-subtitle">Sign up to get started</p>
+        
+        <form class="register-form" onsubmit="handleRegistration(event)">
+            <div class="input-group">
+                <label for="fullname">Full Name</label>
+                <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Choose a username" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Create a password" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="confirm-password">Confirm Password</label>
+                <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm your password" required>
+            </div>
+            
+            <div class="terms-checkbox">
+                <label>
+                    <input type="checkbox" name="terms" required>
+                    <span>I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a></span>
+                </label>
+            </div>
+            
+            <button type="submit" class="register-btn">Sign Up</button>
+        </form>
+        
+        <div class="login-prompt">
+            <p>Already have an account? <a href="login.html">Login</a></p>
+        </div>
+        
+        <a href="index.html" class="back-home">← Back to Home</a>
+    </div>
+    
+    <script>
+        function handleRegistration(event) {
+            event.preventDefault();
+            
+            // Get form values
+            const fullname = document.getElementById('fullname').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            const termsAccepted = document.querySelector('input[name="terms"]').checked;
+            
+            // Validate passwords match
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            // Validate terms accepted
+            if (!termsAccepted) {
+                alert('Please accept the Terms & Conditions');
+                return;
+            }
+            
+            // Save user data to localStorage
+            const userData = {
+                fullname: fullname,
+                email: email,
+                phone: phone,
+                username: username,
+                registrationDate: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long' }),
+                userId: 'STU' + Math.floor(Math.random() * 1000).toString().padStart(3, '0')
+            };
+            
+            localStorage.setItem('examigo_user', JSON.stringify(userData));
+            
+            // Show success message
+            alert('Registration successful! Your profile has been created.');
+            
+            // Redirect to login page
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>
